@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    @apply bg-[#0a0118] text-white;
+  }
+
+  body {
+    @apply overflow-x-hidden m-0 p-0 w-full relative;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-[#0a0118];
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-violet-900/50 rounded-full hover:bg-violet-700/50 transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-violet-200 to-violet-400;
+  }
+}
+
+/* Hide default cursor only on desktop if needed, assuming CustomCursor is used */
+@media (min-width: 768px) {
+  /* body, a, button {
+    cursor: none; 
+  } */
+  /* Re-enabling default cursor for now as CustomCursor logic might need check */
+}
